@@ -1,0 +1,155 @@
+const locations = [
+    { id: "del", name: "Delhi" },
+    { id: "man", name: "Manali" },
+    { id: "mum", name: "Mumbai" },
+    { id: "pun", name: "Pune" },
+    { id: "blr", name: "Bangalore" },
+    { id: "goa", name: "Goa" },
+    { id: "jai", name: "Jaipur" },
+    { id: "cha", name: "Chandigarh" },
+    { id: "hyd", name: "Hyderabad" },
+    { id: "che", name: "Chennai" }
+];
+
+const trips = [
+    // Bus Trips: Delhi to Manali
+    {
+        id: "b1",
+        type: "bus",
+        operator: "Zingbus",
+        from: "Delhi",
+        to: "Manali",
+        departure: "22:00",
+        arrival: "08:30",
+        duration: "10h 30m",
+        price: 1250,
+        vehicleDetails: "A/C Sleeper (2+1)",
+        rating: 4.8,
+        reviews: 1420,
+        amenities: ["Water Bottle", "Blanket", "Charging Point", "WIFI"]
+    },
+    {
+        id: "b2",
+        type: "bus",
+        operator: "IntrCity SmartBus",
+        from: "Delhi",
+        to: "Manali",
+        departure: "21:30",
+        arrival: "09:00",
+        duration: "11h 30m",
+        price: 1100,
+        vehicleDetails: "A/C Seater (2+2)",
+        rating: 4.5,
+        reviews: 890,
+        amenities: ["Water Bottle", "Charging Point"]
+    },
+    // Bus Trips: Mumbai to Pune
+    {
+        id: "b3",
+        type: "bus",
+        operator: "Neeta Travels",
+        from: "Mumbai",
+        to: "Pune",
+        departure: "06:00",
+        arrival: "09:30",
+        duration: "03h 30m",
+        price: 450,
+        vehicleDetails: "A/C Seater (2+2)",
+        rating: 4.2,
+        reviews: 2310,
+        amenities: ["Charging Point", "Reading Light"]
+    },
+    {
+        id: "b4",
+        type: "bus",
+        operator: "Purple Metrolink",
+        from: "Mumbai",
+        to: "Pune",
+        departure: "07:30",
+        arrival: "11:00",
+        duration: "03h 30m",
+        price: 500,
+        vehicleDetails: "Volvo Multi-Axle A/C",
+        rating: 4.6,
+        reviews: 1982,
+        amenities: ["Water Bottle", "Snacks", "Charging Point"]
+    },
+    // Bus Trips: Bangalore to Goa
+    {
+        id: "b5",
+        type: "bus",
+        operator: "VRL Travels",
+        from: "Bangalore",
+        to: "Goa",
+        departure: "20:00",
+        arrival: "07:00",
+        duration: "11h 00m",
+        price: 1650,
+        vehicleDetails: "A/C Sleeper (2+1)",
+        rating: 4.3,
+        reviews: 3120,
+        amenities: ["Blanket", "Water Bottle", "Charging Point"]
+    },
+    {
+        id: "b6",
+        type: "bus",
+        operator: "SRS Travels",
+        from: "Bangalore",
+        to: "Goa",
+        departure: "21:15",
+        arrival: "08:30",
+        duration: "11h 15m",
+        price: 1400,
+        vehicleDetails: "Non-A/C Sleeper (2+1)",
+        rating: 3.9,
+        reviews: 840,
+        amenities: ["Charging Point"]
+    },
+    // Car Trips: Delhi to Jaipur
+    {
+        id: "c1",
+        type: "car",
+        operator: "MakeMyTrip Cabs",
+        from: "Delhi",
+        to: "Jaipur",
+        departure: "Flexible",
+        arrival: "Flexible",
+        duration: "05h 00m",
+        price: 2800,
+        vehicleDetails: "Sedan (Dzire, Etios)",
+        rating: 4.9,
+        reviews: 540,
+        amenities: ["A/C", "4 Seats", "2 Bags", "Driver Included"]
+    },
+    {
+        id: "c2",
+        type: "car",
+        operator: "Gozo Cabs",
+        from: "Delhi",
+        to: "Jaipur",
+        departure: "Flexible",
+        arrival: "Flexible",
+        duration: "05h 00m",
+        price: 3500,
+        vehicleDetails: "SUV (Innova, Ertiga)",
+        rating: 4.7,
+        reviews: 920,
+        amenities: ["A/C", "6 Seats", "4 Bags", "Driver Included"]
+    },
+    // Car Trips: Mumbai to Pune
+    {
+        id: "c3",
+        type: "car",
+        operator: "Savaari",
+        from: "Mumbai",
+        to: "Pune",
+        departure: "Flexible",
+        arrival: "Flexible",
+        duration: "03h 00m",
+        price: 2100,
+        vehicleDetails: "Hatchback (Swift, Indica)",
+        rating: 4.4,
+        reviews: 1300,
+        amenities: ["A/C", "4 Seats", "1 Bag", "Driver Included"]
+    }
+];

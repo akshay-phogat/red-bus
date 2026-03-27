@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YatraBooking - Bus & Car Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bus"></i> Yatra<span>Booking</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-item active" onclick="goView('home-view', this)">Home</a></li>
+            <li><a href="#" class="nav-item" onclick="goView('offers-view', this)">Offers</a></li>
+            <li><a href="#" class="nav-item" onclick="goView('about-view', this)">About</a></li>
+            <li><a href="#" class="nav-item" onclick="goView('contact-view', this)">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-outline">Log in</button>
+            <button class="btn-primary">Sign up</button>
+        </div>
+    </nav>
+
+    <!-- App Container -->
+    <div id="app-container">
+        
+        <!-- Home View -->
+        <div id="home-view" class="view active-view">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1>Book Your Next Journey Across India</h1>
+                    <p>Find the best buses and cars at unbeatable prices. Top rated operators and comfortable rides.</p>
+                </div>
+
+                <div class="search-widget">
+                    <div class="transport-tabs">
+                        <button class="tab-btn active" data-type="bus" onclick="setTransportType('bus')"><i class="fa-solid fa-bus-simple"></i> Bus</button>
+                        <button class="tab-btn" data-type="car" onclick="setTransportType('car')"><i class="fa-solid fa-car"></i> Car</button>
+                    </div>
+                    
+                    <form id="search-form" onsubmit="event.preventDefault(); submitSearch();">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-location-dot"></i> From</label>
+                            <input type="text" id="from-input" placeholder="e.g. Delhi" required autocomplete="off">
+                            <div class="suggestions" id="from-suggestions"></div>
+                        </div>
+                        <div class="icon-swap" onclick="swapLocations()">
+                            <i class="fa-solid fa-right-left"></i>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-location-dot"></i> To</label>
+                            <input type="text" id="to-input" placeholder="e.g. Manali" required autocomplete="off">
+                            <div class="suggestions" id="to-suggestions"></div>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-calendar-day"></i> Date</label>
+                            <input type="date" id="date-input" required>
+                        </div>
+                        <button type="submit" class="btn-search">Search</button>
+                    </form>
+                </div>
+            </header>
+
+            <section class="popular-routes">
+                <h2>Famous Indian Routes</h2>
+                <div class="route-cards">
+                    <div class="route-card" onclick="fillSearch('Delhi', 'Manali')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1626621330999-63a2a62d4992?auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="card-info">
+                            <h3>Delhi to Manali</h3>
+                            <p>Starting from ₹1100</p>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                        </div>
+                    </div>
+                    <div class="route-card" onclick="fillSearch('Mumbai', 'Pune')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="card-info">
+                            <h3>Mumbai to Pune</h3>
+                            <p>Starting from ₹450</p>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.5</span>
+                        </div>
+                    </div>
+                    <div class="route-card" onclick="fillSearch('Bangalore', 'Goa')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="card-info">
+                            <h3>Bangalore to Goa</h3>
+                            <p>Starting from ₹1400</p>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.6</span>
+                        </div>
+                    </div>
+                    <div class="route-card" onclick="fillSearch('Delhi', 'Jaipur')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=500&q=80');"></div>
+                        <div class="card-info">
+                            <h3>Delhi to Jaipur</h3>
+                            <p>Starting from ₹500</p>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="view">
+            <div class="results-header">
+                <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="results-title-container">
+                    <h2 id="results-title">Delhi to Manali</h2>
+                    <p id="results-subtitle">24 Oct, 2026 • 2 Options available</p>
+                </div>
+            </div>
+            
+            <div class="results-container">
+                <main class="results-list" id="results-list">
+                    <!-- Cards will be injected here via JS -->
+                </main>
+            </div>
+        </div>
+
+        <!-- Checkout View -->
+        <div id="checkout-view" class="view">
+            <div class="checkout-container">
+                <button class="back-btn" onclick="goBackToResults()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Complete Your Booking</h2>
+                
+                <div class="checkout-grid">
+                    <div class="checkout-form">
+                        <h3>Passenger Details</h3>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="pass-name" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Age</label>
+                                <input type="number" id="pass-age" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="pass-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="pass-phone" required>
+                        </div>
+
+                        <h3 class="mt-4">Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="pay-option">
+                                <input type="radio" name="payment" value="upi" checked> 
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" width="40"> UPI
+                            </label>
+                            <label class="pay-option">
+                                <input type="radio" name="payment" value="card"> 
+                                <i class="fa-regular fa-credit-card"></i> Credit/Debit Card
+                            </label>
+                            <label class="pay-option">
+                                <input type="radio" name="payment" value="netbanking"> 
+                                <i class="fa-solid fa-building-columns"></i> Net Banking
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-summary">
+                        <h3>Booking Summary</h3>
+                        <div class="summary-card" id="summary-card">
+                            <!-- Injected by JS -->
+                        </div>
+                        <button class="btn-primary w-100 mt-3" onclick="processPayment()">Pay Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success View -->
+        <div id="success-view" class="view text-center">
+            <div class="success-card">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your tickets have been sent to your email and phone number.</p>
+                <div class="ticket-details" id="ticket-details-success">
+                    <!-- Ticket detail injected -->
+                </div>
+                <button class="btn-primary mt-4" onclick="goView('home-view', document.querySelector('.nav-item'))">Book Another Trip</button>
+            </div>
+        </div>
+
+        <!-- Offers View -->
+        <div id="offers-view" class="view page-view">
+            <div class="page-header">
+                <h2>Exclusive Offers & Discounts</h2>
+                <p>Save big on your travel with our latest promotions</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-badge">FLAT 20% OFF</div>
+                    <h3>First Ride Discount</h3>
+                    <p>Use code <strong>NEW20</strong> to get 20% off up to ₹300 on your first bus booking.</p>
+                    <button class="btn-outline">Copy Code</button>
+                </div>
+                <div class="offer-card delay-1">
+                    <div class="offer-badge">CASHBACK</div>
+                    <h3>UPI Payment Offer</h3>
+                    <p>Pay with any UPI app and get a flat ₹150 cashback in your wallet.</p>
+                    <button class="btn-outline">View Details</button>
+                </div>
+                <div class="offer-card delay-2">
+                    <div class="offer-badge">CARS ONLY</div>
+                    <h3>Outstation Cabs</h3>
+                    <p>Flat 10% instant discount on Suv and Sedan outstation cabs.</p>
+                    <button class="btn-outline">Book Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Us View -->
+        <div id="about-view" class="view page-view text-center">
+            <div class="page-header">
+                <h2>About YatraBooking</h2>
+                <p>Making travel accessible, comfortable, and affordable for everyone.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-img" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80');"></div>
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>Founded in 2026, YatraBooking is India's rapidly growing network for booking intercity buses and outstation cabs. 
+                    We believe in providing transparent pricing, authentic reviews, and seamless booking experiences.</p>
+                    <div class="stats-row mt-4">
+                        <div class="stat"><h4 style="font-size: 2rem;">2M+</h4><span>Happy Travelers</span></div>
+                        <div class="stat"><h4 style="font-size: 2rem;">150+</h4><span>Cities Covered</span></div>
+                        <div class="stat"><h4 style="font-size: 2rem;">1000+</h4><span>Operators</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact View -->
+        <div id="contact-view" class="view page-view">
+            <div class="page-header text-center">
+                <h2>Get in Touch</h2>
+                <p>We are here to help you 24/7</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-headset"></i>
+                        <div>
+                            <h4>Customer Support</h4>
+                            <p>1800-123-4567 (Toll Free)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>support@yatrabooking.in</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-building"></i>
+                        <div>
+                            <h4>Head Office</h4>
+                            <p>Tower B, Cyber City, Gurgaon, Haryana 122002</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                    <h3>Send a Message</h3>
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea rows="4" style="width:100%; padding:1rem; border:1px solid #ddd; border-radius:var(--radius-sm); font-family:inherit;" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100" style="margin-top: 1rem;">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
